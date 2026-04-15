@@ -1,10 +1,20 @@
 import { z } from "zod";
-import { tool } from "langchain";
+import { tool, ToolMessage, type ToolRuntime } from "langchain";
 import { Command } from "@langchain/langgraph";
 
 export const goBackToWarranty = tool(
-  async () => {
-    return new Command({ update: { currentStep: "warranty_collector" } });
+  async (_input, config: ToolRuntime) => {
+    return new Command({
+      update: {
+        messages: [
+          new ToolMessage({
+            content: "Going back to warranty verification step.",
+            tool_call_id: config.toolCallId,
+          }),
+        ],
+        currentStep: "warranty_collector",
+      },
+    });
   },
   {
     name: "go_back_to_warranty",
@@ -14,8 +24,18 @@ export const goBackToWarranty = tool(
 );
 
 export const goBackToClassification = tool(
-  async () => {
-    return new Command({ update: { currentStep: "issue_classifier" } });
+  async (_input, config: ToolRuntime) => {
+    return new Command({
+      update: {
+        messages: [
+          new ToolMessage({
+            content: "Going back to issue classification step.",
+            tool_call_id: config.toolCallId,
+          }),
+        ],
+        currentStep: "issue_classifier",
+      },
+    });
   },
   {
     name: "go_back_to_classification",
